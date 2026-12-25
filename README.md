@@ -1,33 +1,97 @@
-# 美式 KK 音标 + 自然拼读学习（PWA 离线版）
+# 美式 KK 音标 + 自然拼读学习（KK Phonetics & Phonics Trainer）
 
-面向成人零基础 / 重打基础的美式发音与自然拼读交互式学习工具。**零外部 CDN 依赖**，已内嵌全部 41 个美式真人纯音标 MP3，支持 Mac 本地运行及 iPhone 地铁无网离线使用。
+> 面向成人零基础 / 重打基础的美式发音与自然拼读交互式学习工具。  
+> **41 个真人美式纯音标独立发音离线内嵌 · 零外部依赖 · 支持 Mac 本地与 iPhone 地铁离线 PWA 使用。**
+
+- **在线体验（GitHub Pages）**：https://ythgithub.github.io/kk-phonetics-trainer/
+- **仓库地址**：https://github.com/ythgithub/kk-phonetics-trainer
+
+---
+
+## 核心功能
+
+### 1. 分阶段自然拼读路线（5 阶段从 0 到 1）
+告别孤立死记音标，按科学顺序打通「字母拼写 ↔ KK 音标 ↔ 单词发音」：
+
+| 阶段 | 主题 | 学习目标 |
+| :--- | :--- | :--- |
+| **阶段 1** | **26 字母基础音** | 建立 26 个字母（区分 5 个元音字母与 21 个辅音字母）与纯音标的直觉对应 |
+| **阶段 2** | **5 元音长短音与 Magic E** | 彻底理清 `a / e / i / o / u` 如何对应出不同元音音标（如 `cap / cape`、`bit / bite`、`hop / hope`） |
+| **阶段 3** | **常见字母组合** | 掌握高频辅音组合（`sh / ch / th / ph / ng / ck`）与元音团队（`ee / ea / ai / oa / oo / ou / oi`） |
+| **阶段 4** | **美式 R 控元音** | 攻克地道美音灵魂卷舌音（`ar / or` 及重读 `[ɝ]`、轻读 `[ɚ]`） |
+| **阶段 5** | **多音节拆分与重音** | 学会 `VC/CV`、`V/CV` 音节切分、常见词缀（`-tion / -ble / -ing`）与非重读弱化 `[ə]` |
+
+### 2. 41 个标准美式 KK 音标点读总表
+- 完整覆盖 **17 个元音**（12 单元音 + 2 卷舌元音 + 3 双元音）与 **24 个辅音**（9 清辅音 + 15 浊辅音）。
+- **纯音标 vs 例词清晰分离**：点击音标格子播放**真人美式纯音标独立发音**（内嵌 MP3），点击例词播放完整美式单词（自动过滤 macOS 特效音，默认自然美音人声）。
+- 每个音标均配备：**口型与舌位说明**、**美式发音诀窍**、**常见字母组合**、**易混音快速跳转**与**掌握进度打卡**。
+
+### 3. 逐音素拼读工坊（见词能读）
+- 内置 26 个覆盖 5 大阶段的典型拼读词（CVC、Magic E、字母组合、R 控元音、多音节词）。
+- 支持逐块点击字母/组合听纯音标，点击 **「逐音拼读 → 合读」** 伴随高亮动画依次播放纯音标并自动合读完整单词。
+
+### 4. 高频易混音对比（10 组）
+- 专门针对中国学习者痛点整理 10 组高频易混音（`[i]` vs `[ɪ]`、`[ɛ]` vs `[æ]`、`[ɑ]` vs `[ʌ]`、`[u]` vs `[ʊ]`、`[θ]` vs `[s]`、`[ð]` vs `[d]`、`[v]` vs `[w]`、`[n]` vs `[ŋ]`、`[l]` vs `[r]`、`[e]` vs `[ɛ]`）。
+- 支持先听 **「纯音对比」**，再听最小对立词（Minimal Pairs，如 `sheep / ship`、`bed / bad`、`think / sink`）连读对比。
+
+### 5. 综合自测 & 麦克风跟读对比
+- **三种自测题型**：
+  1. `听纯音标选符号`（4 选 1，优先匹配易混干扰项）
+  2. `听音拼词（自然拼读）`（听发音拼写单词，提交后按音素高亮拆解纠错）
+  3. `听例词辨音标`（观察高亮字母选对应 KK 音标）
+- **纯本地麦克风跟读对比**：基于浏览器 `MediaRecorder`（自动兼容 Chrome `webm` 与 iOS Safari `mp4`），一键录音并立即回放对比原声，**音频仅留在本地内存，不上传任何服务器**。
+
+---
+
+## 快速开始
+
+### 方式一：iPhone 手机离线使用（推荐，地铁无信号也能用）
+1. 在有网络时，使用 **iPhone Safari** 打开：https://ythgithub.github.io/kk-phonetics-trainer/
+2. 看到顶部出现绿色 **`✓ 离线就绪`** 标签，即表示全部页面与 41 个纯音标 MP3 已通过 Service Worker 缓存到本机。
+3. 点击 Safari 底部 **分享** 按钮 → **「添加到主屏幕」**。
+4. 之后即可像独立 App 一样从桌面秒开，**地铁无信号环境下依然可离线点读全部纯音标、拼读练习并使用麦克风录音对比**。
+
+### 方式二：Mac 本地运行
+双击项目根目录的 **`启动学习.command`**，脚本会自动启动 `http://localhost:8765` 并用 Google Chrome 打开（通过 `localhost` 访问可完整启用麦克风跟读录音）。
+
+或直接在终端运行：
+```bash
+cd kk-phonetics-trainer
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+然后在浏览器打开 `http://localhost:8765`。
+
+---
 
 ## 目录结构
 
-- `index.html`：主页面
-- `css/styles.css`：自适应浅色/深色主题样式（桌面 + iPhone）
-- `js/audio-data.js`：41 个美式真人纯音标独立发音 MP3（Base64 离线内嵌）
-- `js/phonemes-data.js`：41 个 KK 音标口型精讲 + 10 组高频易混音对比
-- `js/phonics-data.js`：5 阶段自然拼读路线 + 26 组逐音素拼读与听音拼词词库
-- `js/app.js`：核心交互、拼读器动画、综合自测与麦克风录音对比
-- `manifest.json` / `sw.js` / `icons/icon.svg`：PWA 离线缓存配置
-- `启动学习.command`：Mac 一键启动脚本
+```text
+kk-phonetics-trainer/
+├── index.html              # 主页面（5 大交互视图）
+├── manifest.json           # PWA 应用清单（支持添加到主屏幕）
+├── sw.js                   # Service Worker 离线缓存脚本
+├── 启动学习.command          # Mac 一键启动脚本（自动起服务并打开 Chrome）
+├── icons/
+│   └── icon.svg            # PWA 应用图标
+├── css/
+│   └── styles.css          # 零外链自适应样式（浅色/深色主题 + 移动端适配）
+└── js/
+    ├── audio-data.js       # 41 个美式真人纯音标独立 MP3（Base64 离线内嵌）
+    ├── phonemes-data.js    # 41 个 KK 音标精讲 + 10 组易混音数据
+    ├── phonics-data.js     # 5 阶段自然拼读课程 + 26 组拼读词库
+    └── app.js              # 交互控制、音频引擎、拼读动画、自测与录音对比
+```
 
-## 1. 在 Mac 上使用
+---
 
-直接双击 **`启动学习.command`**，会自动启动本地服务 `http://localhost:8765` 并用 Google Chrome 打开（支持麦克风跟读录音）。
+## 技术特点与隐私说明
 
-> 首次双击若提示权限，可在终端执行一次：`chmod +x 启动学习.command`
+- **零构建、零外部 CDN 依赖**：纯原生 HTML / CSS / JavaScript，无需 Node.js 或后端服务，任意静态托管即可部署。
+- **离线优先（Offline-First PWA）**：Service Worker 预缓存全部静态资源与 41 段纯音标 MP3；学习进度（已掌握音标、已完成阶段）保存在浏览器 `localStorage` 中。
+- **隐私安全**：麦克风录音仅在本地浏览器内存中生成临时回放链接，不联网、不上传。
 
-## 2. 在 iPhone 上离线使用（地铁无信号也能用）
+---
 
-将本目录部署到任意免费 HTTPS 静态托管平台（推荐 **GitHub Pages** 或 **Cloudflare Pages**）：
+## 致谢
 
-1. **Cloudflare Pages（最省事，拖拽即上线）**：
-   - 登录 Cloudflare Dashboard → Workers & Pages → Create → Pages → **Direct Upload**，直接把整个 `kk-phonetics-trainer` 文件夹拖进去，几秒即可获得永久免费的 `https://xxx.pages.dev` 网址。
-2. **GitHub Pages**：
-   - 新建仓库并推送本目录文件 → Settings → Pages → Source 选择 `Deploy from a branch` (`main` / `root`)，保存后即获得 `https://<你的用户名>.github.io/<仓库名>/`。
-3. **在 iPhone 上添加到主屏幕**：
-   - 有信号时用 **iPhone Safari** 打开上面的 HTTPS 网址（看到顶部出现 `✓ 离线就绪` 标签即已完成整站音频离线缓存）。
-   - 点击底部分享按钮 → **「添加到主屏幕」**。
-   - 以后在地铁里没信号时，直接点桌面图标即可离线秒开、点读全部 41 个纯音标并使用麦克风跟读录音。
+- 41 个美式英语纯音标独立发音 MP3 录音源自开源项目 [suragch/aePronunciation](https://github.com/suragch/aePronunciation)。
