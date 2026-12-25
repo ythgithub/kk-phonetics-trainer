@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="KK音标拼读" />
+  <title>美式 KK 音标 + 自然拼读学习</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="card card-pad app-header">
+      <div class="header-top">
+        <div>
+          <h1 class="brand-title">
+            美式 KK 音标 + 自然拼读
+            <span class="badge badge-primary">41 真人纯音标</span>
+            <span id="offline-badge" class="badge hidden">✓ 离线就绪</span>
+          </h1>
+          <p class="subtitle">从 0 到 1 系统掌握美式发音与拼读规则 · 支持 Mac 与 iPhone 地铁离线使用</p>
+        </div>
+        <div class="controls-row">
+          <div class="segmented" role="group" aria-label="语速切换">
+            <button id="speed-normal" onclick="setSpeed(1.0)">正常 1.0x</button>
+            <button id="speed-slow" onclick="setSpeed(0.65)">慢速 0.65x</button>
+          </div>
+          <select id="voice-select" class="select-input" onchange="onVoiceChange(this.value)" title="例词朗读美式发音人">
+            <option value="">默认美式发音 (en-US)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="header-bottom">
+        <nav class="nav-tabs" role="tablist">
+          <button id="tab-roadmap" class="nav-tab" onclick="switchView('roadmap')">学习路线 (5阶段)</button>
+          <button id="tab-chart" class="nav-tab" onclick="switchView('chart')">41 音标总表</button>
+          <button id="tab-blender" class="nav-tab" onclick="switchView('blender')">逐音素拼读工坊</button>
+          <button id="tab-pairs" class="nav-tab" onclick="switchView('pairs')">易混音对比</button>
+          <button id="tab-quiz" class="nav-tab" onclick="switchView('quiz')">综合自测</button>
+        </nav>
+
+        <div class="progress-wrap">
+          <span>音标掌握</span>
+          <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+          <strong id="progress-text" class="mono">0/41</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: 5-STAGE PHONICS ROADMAP -->
+    <section id="view-roadmap" style="display:flex;flex-direction:column;gap:12px;">
+      <div id="stage-tabs" class="stage-tabs"></div>
+      <div id="stage-content" class="card card-pad"></div>
+    </section>
+
+    <!-- VIEW 2: 41 KK PHONEME CHART -->
+    <section id="view-chart" class="chart-layout hidden">
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:0;">
+        <div class="card filter-row">
+          <div id="filter-bar" class="filter-pills"></div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);cursor:pointer;">
+            <input id="auto-speak-toggle" type="checkbox" checked />
+            点击自动播纯音
+          </label>
+        </div>
+
+        <div class="legend-row">
+          <span><span class="legend-dot" style="background:var(--c-vowel)"></span>元音 (15)</span>
+          <span><span class="legend-dot" style="background:var(--c-rvowel)"></span>卷舌元音 (2)</span>
+          <span><span class="legend-dot" style="background:var(--c-voiceless)"></span>清辅音 (9·不振动)</span>
+          <span><span class="legend-dot" style="background:var(--c-voiced)"></span>浊辅音 (15·振动)</span>
+        </div>
+
+        <div id="chart-container" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+
+      <aside class="detail-sticky">
+        <div id="detail-panel-desktop" class="card card-pad"></div>
+      </aside>
+    </section>
+
+    <!-- VIEW 3: PHONEME BLENDER -->
+    <section id="view-blender" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card card-pad" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <h2 style="margin:0;font-size:16px;">逐音素拼读工坊（见词能读训练）</h2>
+            <p class="subtitle">点击单个字母/组合块听纯音标，再点「逐音拼读 → 合读」体会字母如何拼成完整美式发音。</p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-secondary btn-sm" onclick="stepBlender(-1)">← 上一个</button>
+            <button class="btn btn-secondary btn-sm" onclick="stepBlender(1)">下一个 →</button>
+          </div>
+        </div>
+
+        <div id="blender-stage" class="blender-stage"></div>
+
+        <!-- Recorder in Blender -->
+        <div id="blender-recorder" class="recorder-box"></div>
+
+        <div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--text-muted);">快速切换拼读词库（26 个典型词）</div>
+          <div id="blender-word-list" class="blend-word-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MINIMAL PAIRS -->
+    <section id="view-pairs" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card card-pad">
+        <h2 style="margin:0;font-size:16px;">中国学习者高频易混音对比（10 组）</h2>
+        <p class="subtitle">先点「纯音对比」听清两个独立音标的差异，再点下方最小对立词（Minimal Pairs）感受单词里的区别。</p>
+      </div>
+      <div id="pairs-container" class="pairs-grid"></div>
+    </section>
+
+    <!-- VIEW 5: QUIZ & SPELLING -->
+    <section id="view-quiz" class="quiz-wrap hidden">
+      <div class="card card-pad" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+          <div>
+            <h2 style="margin:0;font-size:16px;">综合自测（辨音 + 听音拼词）</h2>
+            <p class="subtitle">自由切换「听纯音标选符号」「听例词辨音标」「听音拼词」三种实战题型。</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <select id="quiz-mode" class="select-input" onchange="nextQuizQuestion()">
+              <option value="phoneme">听纯音标选符号</option>
+              <option value="spell">听音拼词（自然拼读）</option>
+              <option value="word">听例词辨音标</option>
+            </select>
+            <select id="quiz-scope" class="select-input" onchange="nextQuizQuestion()">
+              <option value="all">全部 41 音标</option>
+              <option value="vowels">仅元音 (17)</option>
+              <option value="consonants">仅辅音 (24)</option>
+              <option value="confusing">易混难点音标</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="score-bar">
+          <span>已答题：<strong id="quiz-total" class="mono">0</strong></span>
+          <span>正确率：<strong id="quiz-acc" class="mono" style="color:var(--success)">--</strong></span>
+          <span>连对：<strong id="quiz-streak" class="mono" style="color:var(--primary)">0</strong></span>
+        </div>
+
+        <div class="quiz-prompt-box">
+          <div id="quiz-prompt-hint" style="font-size:12px;color:var(--text-muted);"></div>
+          <div id="quiz-word-display" class="quiz-big-text"></div>
+          <div id="quiz-meaning-display" style="font-size:12px;color:var(--text-muted);"></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+            <button class="btn btn-primary btn-sm" onclick="replayQuizAudio(1.0)">▶ 播放发音</button>
+            <button class="btn btn-secondary btn-sm" onclick="replayQuizAudio(0.72)">慢速听一遍</button>
+            <button id="quiz-hint-btn" class="btn btn-outline btn-sm hidden" onclick="toggleSpellHint()">显示音标提示</button>
+          </div>
+          <!-- Spelling Input Area -->
+          <form id="spell-form" class="spell-input-row hidden" onsubmit="submitSpelling(event)">
+            <input id="spell-input" class="spell-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="输入拼写..." />
+            <button type="submit" class="btn btn-primary">提交</button>
+          </form>
+        </div>
+
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="feedback-box hidden"></div>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary" onclick="nextQuizQuestion()">下一题 →</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      纯音标真人录音源自开源项目 aePronunciation · 全部音标音频已离线内嵌 · 进度与录音仅保存在你的本机浏览器中
+    </footer>
+  </div>
+
+  <!-- Mobile Detail Bottom Sheet -->
+  <div id="mobile-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeMobileModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span style="font-size:13px;font-weight:700;color:var(--text-muted);">音标发音精讲与跟读</span>
+        <button class="btn btn-secondary btn-sm" onclick="closeMobileModal()">关闭 ✕</button>
+      </div>
+      <div id="detail-panel-mobile"></div>
+    </div>
+  </div>
+
+  <script src="./js/audio-data.js"></script>
+  <script src="./js/phonemes-data.js"></script>
+  <script src="./js/phonics-data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

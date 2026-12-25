@@ -1,0 +1,18 @@
+{
+  "name": "美式 KK 音标 + 自然拼读学习",
+  "short_name": "KK音标拼读",
+  "description": "面向成人的美式 KK 音标（41 纯音标真人录音）+ 5 阶段自然拼读、逐音素拼读器、听音拼词与麦克风跟读对比离线学习应用。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
